@@ -1,7 +1,17 @@
 # terraform-cloudflare-r2-bucket
+
+
+
+
+
+
+
+
 ## About
 
 Terraform module to provision a [CloudFlare R2 bucket](https://developers.cloudflare.com/r2/).
+
+
 
 
 
@@ -12,7 +22,7 @@ Terraform module to provision a [CloudFlare R2 bucket](https://developers.cloudf
 ### Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
 | <a name="requirement_cloudflare"></a> [cloudflare](#requirement\_cloudflare) | >= 5.18.0 |
 
@@ -23,7 +33,7 @@ No modules.
 ### Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [cloudflare_r2_bucket.this](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/r2_bucket) | resource |
 | [cloudflare_r2_bucket_cors.this](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/r2_bucket_cors) | resource |
 | [cloudflare_r2_bucket_event_notification.this](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/r2_bucket_event_notification) | resource |
@@ -36,7 +46,7 @@ No modules.
 ### Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_account_id"></a> [account\_id](#input\_account\_id) | Cloudflare account ID. | `string` | n/a | yes |
 | <a name="input_bucket_lifecycle"></a> [bucket\_lifecycle](#input\_bucket\_lifecycle) | Optional R2 bucket lifecycle configuration. | <pre>object({<br/>    rules = optional(list(object({<br/>      id = string<br/>      conditions = optional(object({<br/>        prefix = string<br/>      }))<br/>      enabled = bool<br/><br/>      abort_multipart_uploads_transition = optional(object({<br/>        condition = optional(object({<br/>          max_age = number<br/>          type    = string<br/>        }))<br/>      }))<br/><br/>      delete_objects_transition = optional(object({<br/>        condition = optional(object({<br/>          max_age = optional(number)<br/>          type    = string<br/>          date    = optional(string)<br/>        }))<br/>      }))<br/><br/>      storage_class_transitions = optional(list(object({<br/>        condition = object({<br/>          max_age = optional(number)<br/>          type    = string<br/>          date    = optional(string)<br/>        })<br/>        storage_class = string<br/>      })), [])<br/>    })), [])<br/>  })</pre> | `null` | no |
 | <a name="input_cors"></a> [cors](#input\_cors) | Optional R2 bucket CORS configuration. | <pre>object({<br/>    rules = optional(list(object({<br/>      allowed = object({<br/>        methods = list(string)<br/>        origins = list(string)<br/>        headers = optional(list(string))<br/>      })<br/>      id              = optional(string)<br/>      expose_headers  = optional(list(string))<br/>      max_age_seconds = optional(number)<br/>    })), [])<br/>  })</pre> | `null` | no |
@@ -52,7 +62,7 @@ No modules.
 ### Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_bucket"></a> [bucket](#output\_bucket) | R2 bucket resource. |
 | <a name="output_bucket_lifecycle"></a> [bucket\_lifecycle](#output\_bucket\_lifecycle) | R2 bucket lifecycle configuration. |
 | <a name="output_cors"></a> [cors](#output\_cors) | R2 bucket CORS configuration. |
@@ -61,6 +71,8 @@ No modules.
 | <a name="output_lock"></a> [lock](#output\_lock) | R2 bucket lock configuration. |
 | <a name="output_managed_domain"></a> [managed\_domain](#output\_managed\_domain) | Managed r2.dev domain configuration. |
 | <a name="output_sippy"></a> [sippy](#output\_sippy) | R2 bucket Sippy configuration. |
+
+
 
 ## License
 
@@ -83,9 +95,13 @@ Source: https://opensource.org/licenses/MIT
 
 
 See [LICENSE](LICENSE) for full details.
+
+
 ## Authors
 
 - Rafał Masiarek | [website](https://masiarek.pl) | [email](mailto:rafal@masiarek.pl) | [github](https://github.com/rafalmasiarek)
+
+
 
 
 <!-- references -->
